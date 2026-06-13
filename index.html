@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st Birthday Clara</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#0f172a,#2563eb,#60a5fa);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+    color:white;
+    text-align:center;
+}
+
+/* container */
+.container{
+    z-index:2;
+    max-width:750px;
+    padding:20px;
+}
+
+/* gift box */
+.gift{
+    font-size:5rem;
+    cursor:pointer;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+/* hidden message */
+.message{
+    display:none;
+    margin-top:20px;
+    background:rgba(255,255,255,0.12);
+    padding:20px;
+    border-radius:15px;
+    line-height:1.7;
+    backdrop-filter:blur(10px);
+}
+
+/* title */
+h1{
+    display:none;
+    font-size:2.8rem;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px white;}
+    to{text-shadow:0 0 25px #93c5fd;}
+}
+
+/* button */
+button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    background:white;
+    color:#2563eb;
+    font-weight:bold;
+}
+
+/* floating */
+.floating{
+    position:absolute;
+    font-size:2rem;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:0;}
+    to{transform:translateY(-120vh);opacity:1;}
+}
+
+/* canvas confetti */
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <h1 id="title">🎉 Happy 21st Birthday Clara 🎉</h1>
+
+    <div class="message" id="msg">
+Dear Clara 💙<br><br>
+
+Welcome to 21 — a beautiful new chapter of your life.<br><br>
+
+May your love for books 📚 guide your wisdom,<br>
+may music 🎵 fill your heart with joy,<br>
+and may your dreams grow bigger than ever imagined.<br><br>
+
+You are loved, special, and deeply appreciated.<br><br>
+
+✨ Happy Birthday Clara ✨
+    </div>
+
+    <button id="musicBtn" style="display:none;" onclick="playMusic()">
+        🎵 Play Birthday Song
+    </button>
+
+</div>
+
+<audio id="music">
+    <source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- floating icons -->
+<div class="floating" style="left:10%">🎈</div>
+<div class="floating" style="left:30%;animation-delay:2s;">📚</div>
+<div class="floating" style="left:50%;animation-delay:4s;">🧸</div>
+<div class="floating" style="left:70%;animation-delay:1s;">🎵</div>
+<div class="floating" style="left:85%;animation-delay:3s;">🎂</div>
+
+<script>
+function openGift(){
+    document.querySelector(".gift").style.display="none";
+    document.getElementById("title").style.display="block";
+    document.getElementById("msg").style.display="block";
+    document.getElementById("musicBtn").style.display="inline-block";
+    startConfetti();
+}
+
+/* MUSIC */
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+/* CONFETTI */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function startConfetti(){
+    for(let i=0;i<150;i++){
+        pieces.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height - canvas.height,
+            r: Math.random()*6+2,
+            d: Math.random()*150,
+            color: `hsl(${Math.random()*360},100%,70%)`
+        });
+    }
+    draw();
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    pieces.forEach(p=>{
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x,p.y,p.r,p.r);
+
+        p.y += 2 + p.r/2;
+
+        if(p.y > canvas.height){
+            p.y = -10;
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+</script>
+
+</body>
+</html>
